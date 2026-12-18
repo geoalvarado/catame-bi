@@ -249,7 +249,7 @@ Progress across working sessions is tracked in `PROGRESS.md` at the project root
 - Products: 750+ curated Spanish imports — conservas (tinned fish & canned goods),
   ibéricos, cheeses, wines, and olive oils
 - POS: Clover
-- Website: https://catamegourmet.com
+- Website: [https://catamegourmet.com](https://www.instagram.com/catamegourmet/?hl=en)
 
 ---
 

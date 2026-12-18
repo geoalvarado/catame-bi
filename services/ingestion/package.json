@@ -1,0 +1,16 @@
+{
+  "name": "ingestion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "sync": "node src/index.js --once"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "node-cron": "^4.6.0",
+    "pg": "^8.12.0"
+  }
+}

@@ -1,8 +1,8 @@
 import { riskColor, severityColor } from '../theme'
 import type { AlertSeverity, StockoutRisk } from '../api/types'
 
-const riskLabel: Record<StockoutRisk, string> = { low: 'Low risk', medium: 'Medium risk', high: 'High risk' }
-const severityLabel: Record<AlertSeverity, string> = { medium: 'Medium', high: 'High', critical: 'Critical' }
+const riskLabel: Record<StockoutRisk, string> = { low: 'Riesgo bajo', medium: 'Riesgo medio', high: 'Riesgo alto' }
+const severityLabel: Record<AlertSeverity, string> = { medium: 'Media', high: 'Alta', critical: 'Crítica' }
 
 function Badge({ color, label }: { color: string; label: string }) {
   return (

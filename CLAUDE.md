@@ -211,6 +211,32 @@ cd apps/dashboard && npm install && npm run dev
 - **React components** are functional, typed with TypeScript (`.tsx`), and co-located with their tests.
 - **Git branches**: `feat/`, `fix/`, `chore/` prefix; PRs against `main`.
 - **Ports**: Dashboard 3000, Analytics API 3001, Python Engine 8000, PostgreSQL 5432.
+- **Dashboard language**: the store owner is a Spanish speaker, so all user-facing text rendered in the dashboard (`apps/dashboard/`) — labels, headings, nav items, button text, table headers, tooltips, empty/loading/error states, alerts, date/number formatting where relevant — must be in Spanish. This applies only to what's displayed in the UI. Code, comments, identifiers, commit messages, PR descriptions, and all other documentation (including this file) stay in English.
+- **Security requirements**: `SECURITY.md` at the project root defines the platform's security and safety requirements (credential handling, OAuth scope, transport security, data minimization, DB access control, network isolation, rate limiting, audit logging, token rotation, dependency auditing) as testable SEC-NN assertions. Check relevant SEC-NN requirements before adding a service, endpoint, or external dependency, and before deploying.
+- **Session progress**: when the user signals a session is ending (e.g. "that's it for this session, please save your progress"), append an entry to `PROGRESS.md` per the format in [Session Progress Log](#session-progress-log). Never overwrite prior entries.
+
+---
+
+## Session Progress Log
+
+Progress across working sessions is tracked in `PROGRESS.md` at the project root (not this file — CLAUDE.md stays static architecture/conventions).
+
+- **Trigger**: only when the user explicitly signals they're wrapping up (e.g. "that's it for this session, please save your progress", "let's save progress and stop here"). Don't write to `PROGRESS.md` proactively or after every task.
+- **Action**: append a new dated entry to the end of `PROGRESS.md` — never rewrite or remove earlier entries.
+- **Entry format**:
+  ```markdown
+  ## YYYY-MM-DD
+
+  **Done:**
+  - ...
+
+  **Decisions:**
+  - ...
+
+  **Next up:**
+  - ...
+  ```
+- Keep entries concise — a session summary, not a full diff. Link to commits/PRs instead of restating their contents.
 
 ---
 

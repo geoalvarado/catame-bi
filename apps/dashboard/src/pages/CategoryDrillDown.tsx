@@ -10,8 +10,8 @@ export function CategoryDrillDown() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-[#0b0b0b]">Category Drill-Down</h2>
-        <p className="text-sm text-[#52514e]">Conservas, ibéricos, cheeses, wines, and oils at a glance.</p>
+        <h2 className="text-xl font-semibold text-[#0b0b0b]">Detalle por Categoría</h2>
+        <p className="text-sm text-[#52514e]">Conservas, ibéricos, quesos, vinos y aceites de un vistazo.</p>
       </div>
 
       {loading && <LoadingState />}
@@ -20,7 +20,7 @@ export function CategoryDrillDown() {
       {categories && (
         <>
           <div className="rounded-lg border border-[#e1e0d9] bg-[#fcfcfb] p-4">
-            <h3 className="mb-4 text-sm font-medium text-[#0b0b0b]">Total units on hand by category</h3>
+            <h3 className="mb-4 text-sm font-medium text-[#0b0b0b]">Unidades totales disponibles por categoría</h3>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={categories} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke={chrome.gridline} vertical={false} />
@@ -28,7 +28,7 @@ export function CategoryDrillDown() {
                 <YAxis stroke={chrome.baseline} tick={{ fill: chrome.inkMuted, fontSize: 12 }} width={40} />
                 <Tooltip
                   contentStyle={{ background: chrome.surface, border: `1px solid ${chrome.gridline}`, fontSize: 12 }}
-                  formatter={(value) => [`${value} units`, 'Total units']}
+                  formatter={(value) => [`${value} unidades`, 'Unidades totales']}
                 />
                 <Bar dataKey="totalUnits" radius={[4, 4, 0, 0]}>
                   {categories.map((c) => (
@@ -52,11 +52,11 @@ export function CategoryDrillDown() {
                     <dd className="text-sm font-medium tabular-nums text-[#0b0b0b]">{c.productCount}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#898781]">Units</dt>
+                    <dt className="text-xs text-[#898781]">Unidades</dt>
                     <dd className="text-sm font-medium tabular-nums text-[#0b0b0b]">{c.totalUnits}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#898781]">Low stock</dt>
+                    <dt className="text-xs text-[#898781]">Stock bajo</dt>
                     <dd className="text-sm font-medium tabular-nums text-[#d03b3b]">{c.lowStockCount}</dd>
                   </div>
                 </dl>

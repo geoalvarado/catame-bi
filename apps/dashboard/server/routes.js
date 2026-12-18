@@ -21,7 +21,7 @@ router.get('/inventory', (req, res) => {
 router.get('/inventory/:sku/history', (req, res) => {
   const product = products.find((p) => p.sku === req.params.sku)
   if (!product) {
-    return res.status(404).json({ data: null, meta: {}, error: { message: `No product with SKU ${req.params.sku}` } })
+    return res.status(404).json({ data: null, meta: {}, error: { message: `No existe un producto con el SKU ${req.params.sku}` } })
   }
   const history = stockSnapshots
     .filter((s) => s.productId === product.id)

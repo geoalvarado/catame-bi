@@ -9,8 +9,8 @@ export function ForecastPanel() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-[#0b0b0b]">Forecast Panel</h2>
-        <p className="text-sm text-[#52514e]">Predicted demand and stockout risk per item (next 30 days).</p>
+        <h2 className="text-xl font-semibold text-[#0b0b0b]">Panel de Pronósticos</h2>
+        <p className="text-sm text-[#52514e]">Demanda prevista y riesgo de desabasto por artículo (próximos 30 días).</p>
       </div>
 
       {loading && <LoadingState />}
@@ -22,12 +22,12 @@ export function ForecastPanel() {
             <thead>
               <tr className="border-b border-[#e1e0d9] text-xs uppercase tracking-wide text-[#898781]">
                 <th className="px-4 py-2">SKU</th>
-                <th className="px-4 py-2">Name</th>
-                <th className="px-4 py-2">Category</th>
-                <th className="px-4 py-2 text-right">Predicted qty</th>
-                <th className="px-4 py-2 text-right">Confidence</th>
-                <th className="px-4 py-2 text-right">Days to stockout</th>
-                <th className="px-4 py-2">Risk</th>
+                <th className="px-4 py-2">Nombre</th>
+                <th className="px-4 py-2">Categoría</th>
+                <th className="px-4 py-2 text-right">Cant. prevista</th>
+                <th className="px-4 py-2 text-right">Confianza</th>
+                <th className="px-4 py-2 text-right">Días para desabasto</th>
+                <th className="px-4 py-2">Riesgo</th>
               </tr>
             </thead>
             <tbody>

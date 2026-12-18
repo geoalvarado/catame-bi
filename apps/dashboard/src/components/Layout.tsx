@@ -1,11 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom'
 
 const navItems = [
-  { to: '/', label: 'Inventory', end: true },
-  { to: '/trends', label: 'Trends' },
-  { to: '/alerts', label: 'Alerts' },
-  { to: '/forecasts', label: 'Forecasts' },
-  { to: '/categories', label: 'Categories' },
+  { to: '/', label: 'Inventario', end: true },
+  { to: '/trends', label: 'Tendencias' },
+  { to: '/alerts', label: 'Alertas' },
+  { to: '/forecasts', label: 'Pronósticos' },
+  { to: '/categories', label: 'Categorías' },
 ]
 
 export function Layout() {
@@ -15,7 +15,7 @@ export function Layout() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-lg font-semibold text-[#0b0b0b]">Catame BI</h1>
-            <p className="text-sm text-[#52514e]">Cátame Gourmet — inventory &amp; forecasting</p>
+            <p className="text-sm text-[#52514e]">Cátame Gourmet — inventario y pronósticos</p>
           </div>
           <nav className="flex flex-wrap gap-1">
             {navItems.map((item) => (

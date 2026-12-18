@@ -79,7 +79,7 @@ export const alerts = products
     productName: product.name,
     alertType: 'low_stock',
     severity: product.quantity === 0 ? 'critical' : product.quantity <= product.reorderThreshold / 2 ? 'high' : 'medium',
-    message: `${product.name} is at ${product.quantity} units (reorder threshold: ${product.reorderThreshold})`,
+    message: `${product.name} tiene ${product.quantity} unidades (umbral de reorden: ${product.reorderThreshold})`,
     isResolved: false,
     createdAt: new Date().toISOString(),
   }))

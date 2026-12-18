@@ -20,26 +20,26 @@ export function InventoryOverview() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-[#0b0b0b]">Inventory Overview</h2>
-        <p className="text-sm text-[#52514e]">Current stock levels per SKU, category, and producer.</p>
+        <h2 className="text-xl font-semibold text-[#0b0b0b]">Resumen de Inventario</h2>
+        <p className="text-sm text-[#52514e]">Niveles de stock actuales por SKU, categoría y productor.</p>
       </div>
 
       {kpis && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <KpiTile label="SKUs" value={String(kpis.skuCount)} />
-          <KpiTile label="Total units" value={kpis.totalUnits.toLocaleString()} />
+          <KpiTile label="Unidades totales" value={kpis.totalUnits.toLocaleString()} />
           <KpiTile
-            label="Low stock"
+            label="Stock bajo"
             value={String(kpis.lowStock)}
             accent={kpis.lowStock > 0 ? status.critical : status.good}
-            hint="at or below reorder threshold"
+            hint="en o por debajo del umbral de reorden"
           />
         </div>
       )}
 
       <div className="flex items-center gap-2">
         <label htmlFor="category-filter" className="text-sm text-[#52514e]">
-          Category
+          Categoría
         </label>
         <select
           id="category-filter"
@@ -47,7 +47,7 @@ export function InventoryOverview() {
           onChange={(e) => setCategory(e.target.value)}
           className="rounded-md border border-[#e1e0d9] bg-[#fcfcfb] px-2 py-1.5 text-sm text-[#0b0b0b]"
         >
-          <option value="">All categories</option>
+          <option value="">Todas las categorías</option>
           {categories?.map((c) => (
             <option key={c.id} value={c.name}>
               {c.name}
@@ -65,11 +65,11 @@ export function InventoryOverview() {
             <thead>
               <tr className="border-b border-[#e1e0d9] text-xs uppercase tracking-wide text-[#898781]">
                 <th className="px-4 py-2">SKU</th>
-                <th className="px-4 py-2">Name</th>
-                <th className="px-4 py-2">Category</th>
-                <th className="px-4 py-2">Producer</th>
-                <th className="px-4 py-2 text-right">Price</th>
-                <th className="px-4 py-2 text-right">Qty</th>
+                <th className="px-4 py-2">Nombre</th>
+                <th className="px-4 py-2">Categoría</th>
+                <th className="px-4 py-2">Productor</th>
+                <th className="px-4 py-2 text-right">Precio</th>
+                <th className="px-4 py-2 text-right">Cant.</th>
               </tr>
             </thead>
             <tbody>

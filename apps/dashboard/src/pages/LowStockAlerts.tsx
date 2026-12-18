@@ -9,8 +9,8 @@ export function LowStockAlerts() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-[#0b0b0b]">Low-Stock Alerts</h2>
-        <p className="text-sm text-[#52514e]">Items at or below their reorder threshold.</p>
+        <h2 className="text-xl font-semibold text-[#0b0b0b]">Alertas de Stock Bajo</h2>
+        <p className="text-sm text-[#52514e]">Artículos en o por debajo de su umbral de reorden.</p>
       </div>
 
       {loading && <LoadingState />}
@@ -18,7 +18,7 @@ export function LowStockAlerts() {
 
       {alerts && alerts.length === 0 && (
         <p className="rounded-lg border border-[#e1e0d9] bg-[#fcfcfb] px-4 py-6 text-center text-sm text-[#52514e]">
-          No active alerts — everything is above its reorder threshold.
+          No hay alertas activas — todo está por encima de su umbral de reorden.
         </p>
       )}
 

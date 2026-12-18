@@ -4,7 +4,7 @@ async function request<T>(path: string): Promise<T> {
   const res = await fetch(`/api${path}`)
   const body: Envelope<T> = await res.json()
   if (!res.ok || body.error) {
-    throw new Error(body.error?.message ?? `Request to ${path} failed`)
+    throw new Error(body.error?.message ?? `No se pudo completar la solicitud a ${path}`)
   }
   return body.data
 }
